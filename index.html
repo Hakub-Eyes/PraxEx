@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Practice - HTML Forms + JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .problem {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .problem h2 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+        .problem form {
+            margin: 15px 0;
+        }
+        .problem label, .problem input, .problem select, .problem button {
+            margin: 5px 0;
+        }
+        .result {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+            margin-top: 10px;
+        }
+        hr {
+            margin: 20px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        input, select {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .checkbox-group, .radio-group {
+            margin: 8px 0;
+        }
+        .checkbox-group label, .radio-group label {
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PROBLEM 1: Welcome Page -->
+    <div class="problem">
+        <h2>Problem 1: Welcome Page</h2>
+        <form onsubmit="return greetUser()">
+            <label>Your name:</label>
+            <input type="text" id="nameInput" placeholder="e.g. Maria">
+            <button type="submit">Say Hello</button>
+        </form>
+        <p id="output1" class="result"></p>
+    </div>
+
+    <hr>
+
+    <!-- PROBLEM 2: Mood Playlist Picker -->
+    <div class="problem">
+        <h2>Problem 2: Mood Playlist Picker</h2>
+        <form onsubmit="return recommendSong()">
+            <label>How are you feeling?</label>
+            <select id="moodSelect">
+                <option value="happy">Happy</option>
+                <option value="sad">Sad</option>
+                <option value="hype">Hype</option>
+                <option value="chill">Chill</option>
+            </select>
+            <button type="submit">Get Playlist</button>
+        </form>
+        <p id="output2" class="result"></p>
+    </div>
+
+    <hr>
+
+    <!-- PROBLEM 3: Movie Night Picker -->
+    <div class="problem">
+        <h2>Problem 3: Movie Night Picker</h2>
+        <form onsubmit="return pickMovie()">
+            <div class="radio-group">
+                <label><input type="radio" name="genre" value="action"> Action</label>
+                <label><input type="radio" name="genre" value="romance"> Romance</label>
+                <label><input type="radio" name="genre" value="horror"> Horror</label>
+            </div>
+            <button type="submit">Pick a Movie</button>
+        </form>
+        <p id="output3" class="result"></p>
+    </div>
+
+    <hr>
+
+    <!-- PROBLEM 4: After-School Clubs -->
+    <div class="problem">
+        <h2>Problem 4: After-School Clubs</h2>
+        <form onsubmit="return selectActivities()">
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="activity" value="Basketball"> Basketball</label>
+                <label><input type="checkbox" name="activity" value="Choir"> Choir</label>
+                <label><input type="checkbox" name="activity" value="Robotics"> Robotics</label>
+                <label><input type="checkbox" name="activity" value="Drama Club"> Drama Club</label>
+                <label><input type="checkbox" name="activity" value="Chess Club"> Chess Club</label>
+            </div>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p id="output4" class="result"></p>
+    </div>
+
+    <hr>
+
+    <!-- PROBLEM 5: Snack Stall -->
+    <div class="problem">
+        <h2>Problem 5: Snack Stall</h2>
+        <form onsubmit="return calculateSnackPrice()">
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="nachos" value="Nachos"> Nachos (PHP 15)</label>
+                <label><input type="checkbox" id="popcorn" value="Popcorn"> Popcorn (PHP 20)</label>
+                <label><input type="checkbox" id="hotdog" value="Hotdog"> Hotdog (PHP 25)</label>
+                <label><input type="checkbox" id="soda" value="Soda"> Soda (PHP 25)</label>
+                <label><input type="checkbox" id="candy" value="Candy"> Candy (PHP 10)</label>
+            </div>
+            <button type="submit">Order Snack Pack</button>
+        </form>
+        <p id="output5" class="result"></p>
+    </div>
+
+    <hr>
+
+    <!-- PROBLEM 6: Youth Day Registration -->
+    <div class="problem">
+        <h2>Problem 6: Youth Day Registration</h2>
+        <form onsubmit="return registerYouth()">
+            <label>Participant Name:</label>
+            <input type="text" id="participantName" placeholder="Enter your name"><br><br>
+            
+            <label>Event Type:</label>
+            <select id="eventType">
+                <option value="sports">Sports</option>
+                <option value="arts">Arts</option>
+                <option value="food">Food Fair</option>
+            </select><br><br>
+            
+            <label>T-Shirt Size:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="shirtSize" value="S"> S</label>
+                <label><input type="radio" name="shirtSize" value="M"> M</label>
+                <label><input type="radio" name="shirtSize" value="L"> L</label>
+                <label><input type="radio" name="shirtSize" value="XL"> XL</label>
+            </div><br>
+            
+            <label>Extras:</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="extra" value="Loot Bag"> Loot Bag</label>
+                <label><input type="checkbox" name="extra" value="Meal"> Meal</label>
+                <label><input type="checkbox" name="extra" value="Certificate"> Certificate</label>
+            </div><br>
+            
+            <button type="submit">Register</button>
+        </form>
+        <p id="output6" class="result"></p>
+    </div>
+
+    <hr>
+
+    <!-- PROBLEM 7: Report Card -->
+    <div class="problem">
+        <h2>Problem 7: Report Card</h2>
+        <form onsubmit="return generateReportCard()">
+            <label>Student Name:</label>
+            <input type="text" id="studentName" placeholder="Enter student name"><br><br>
+            
+            <label>Grade Level:</label>
+            <select id="gradeLevel">
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+            </select><br><br>
+            
+            <label>Performance Tier:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="tier" value="Outstanding"> Outstanding</label>
+                <label><input type="radio" name="tier" value="Satisfactory"> Satisfactory</label>
+                <label><input type="radio" name="tier" value="Needs Improvement"> Needs Improvement</label>
+            </div><br>
+            
+            <label>Passed Subjects:</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="subject" value="Math"> Math</label>
+                <label><input type="checkbox" name="subject" value="Science"> Science</label>
+                <label><input type="checkbox" name="subject" value="English"> English</label>
+                <label><input type="checkbox" name="subject" value="History"> History</label>
+                <label><input type="checkbox" name="subject" value="Filipino"> Filipino</label>
+                <label><input type="checkbox" name="subject" value="PE"> PE</label>
+            </div><br>
+            
+            <button type="submit">Generate Report Card</button>
+        </form>
+        <p id="output7" class="result"></p>
+    </div>
+
+    <script>
+        // ========== PROBLEM 1 ==========
+        function greetUser() {
+            let name = document.getElementById("nameInput").value.trim();
+            let output = document.getElementById("output1");
+            
+            if (name === "") {
+                output.innerHTML = "Please enter your name!";
+            } else {
+                output.innerHTML = "Welcome to the site, " + name + "!";
+            }
+            return false;
+        }
+
+        // ========== PROBLEM 2 ==========
+        function recommendSong() {
+            let mood = document.getElementById("moodSelect").value;
+            let song = "";
+            
+            switch(mood) {
+                case "happy":
+                    song = "Happy by Pharrell Williams 🎤 <a href='https://www.youtube.com/watch?v=ZbZSe6N_BXs' target='_blank'>Click here to have a listen!</a>";
+                    break;
+                case "sad":
+                    song = "Someone Like You by Adele 🎤 <a href='https://www.youtube.com/watch?v=hLQl3WQQoQ0' target='_blank'>Click here to have a listen!</a>";
+                    break;
+                case "hype":
+                    song = "Uptown Funk by Mark Ronson ft. Bruno Mars 🎤 <a href='https://www.youtube.com/watch?v=OPf0YbXqDm0' target='_blank'>Click here to have a listen!</a>";
+                    break;
+                case "chill":
+                    song = "Stay by Rihanna ft. Mikky Ekko 🎤 <a href='https://www.youtube.com/watch?v=JF8BRvqGCNs' target='_blank'>Click here to have a listen!</a>";
+                    break;
+                default:
+                    song = "something good!";
+            }
+            
+            document.getElementById("output2").innerHTML = "Mood: " + mood + " -> Try listening to " + song;
+            return false;
+        }
+
+        // ========== PROBLEM 3 ==========
+        function pickMovie() {
+            let genres = document.getElementsByName("genre");
+            let chosen = "";
+            
+            for (let i = 0; i < genres.length; i++) {
+                if (genres[i].checked) {
+                    chosen = genres[i].value;
+                    break;
+                }
+            }
+            
+            let movie = "";
+            if (chosen === "") {
+                document.getElementById("output3").innerHTML = "Please pick a genre first!";
+                return false;
+            } else if (chosen === "action") {
+                movie = "Mad Max: Fury Road";
+            } else if (chosen === "romance") {
+                movie = "The Notebook";
+            } else if (chosen === "horror") {
+                movie = "A Quiet Place";
+            }
+            
+            document.getElementById("output3").innerHTML = "Tonight we watch: " + movie;
+            return false;
+        }
+
+        // ========== PROBLEM 4 ==========
+        function selectActivities() {
+            let activities = document.getElementsByName("activity");
+            let selected = [];
+            let count = 0;
+            
+            for (let i = 0; i < activities.length; i++) {
+                if (activities[i].checked) {
+                    selected.push(activities[i].value);
+                    count++;
+                }
+            }
+            
+            let output = document.getElementById("output4");
+            
+            if (count > 3) {
+                output.innerHTML = "Too many activities! Max is 3.";
+            } else if (count === 0) {
+                output.innerHTML = "Please select at least one activity.";
+            } else {
+                output.innerHTML = "You signed up for: " + selected.join(", ");
+            }
+            return false;
+        }
+
+        // ========== PROBLEM 5 ==========
+        function calculateSnackPrice() {
+            const basePrice = 50;
+            let total = basePrice;
+            let items = [];
+            
+            let nachos = document.getElementById("nachos");
+            let popcorn = document.getElementById("popcorn");
+            let hotdog = document.getElementById("hotdog");
+            let soda = document.getElementById("soda");
+            let candy = document.getElementById("candy");
+            
+            if (nachos.checked) {
+                items.push("Nachos (PHP 15)");
+                total += 15;
+            }
+            if (popcorn.checked) {
+                items.push("Popcorn (PHP 20)");
+                total += 20;
+            }
+            if (hotdog.checked) {
+                items.push("Hotdog (PHP 25)");
+                total += 25;
+            }
+            if (soda.checked) {
+                items.push("Soda (PHP 25)");
+                total += 25;
+            }
+            if (candy.checked) {
+                items.push("Candy (PHP 10)");
+                total += 10;
+            }
+            
+            let output = document.getElementById("output5");
+            
+            if (items.length === 0) {
+                output.innerHTML = "Base pack only: PHP 50.00";
+            } else {
+                output.innerHTML = "Your snack pack: " + items.join(", ") + "<br>Total: PHP " + total.toFixed(2);
+            }
+            return false;
+        }
+
+        // ========== PROBLEM 6 ==========
+        function registerYouth() {
+            let name = document.getElementById("participantName").value.trim();
+            let eventType = document.getElementById("eventType").value;
+            let sizes = document.getElementsByName("shirtSize");
+            let extras = document.getElementsByName("extra");
+            
+            // Validation
+            if (name === "") {
+                document.getElementById("output6").innerHTML = "Please enter your name!";
+                return false;
+            }
+            
+            let selectedSize = "";
+            for (let i = 0; i < sizes.length; i++) {
+                if (sizes[i].checked) {
+                    selectedSize = sizes[i].value;
+                    break;
+                }
+            }
+            if (selectedSize === "") {
+                document.getElementById("output6").innerHTML = "Please select a t-shirt size!";
+                return false;
+            }
+            
+            // Event description using switch
+            let eventDesc = "";
+            switch(eventType) {
+                case "sports":
+                    eventDesc = "Compete in fun team games!";
+                    break;
+                case "arts":
+                    eventDesc = "Showcase your creativity!";
+                    break;
+                case "food":
+                    eventDesc = "Enjoy delicious treats and food stalls!";
+                    break;
+                default:
+                    eventDesc = "Join the fun!";
+            }
+            
+            // Collect extras
+            let extraList = [];
+            for (let i = 0; i < extras.length; i++) {
+                if (extras[i].checked) {
+                    extraList.push(extras[i].value);
+                }
+            }
+            
+            let extrasText = extraList.length > 0 ? extraList.join(", ") : "None";
+            
+            document.getElementById("output6").innerHTML = 
+                "Registration Confirmed!<br>" +
+                "Name: " + name + "<br>" +
+                "Event: " + eventType.toUpperCase() + " - " + eventDesc + "<br>" +
+                "T-Shirt Size: " + selectedSize + "<br>" +
+                "Extras: " + extrasText;
+            
+            return false;
+        }
+
+        // ========== PROBLEM 7 ==========
+        function generateReportCard() {
+            let name = document.getElementById("studentName").value.trim();
+            let grade = document.getElementById("gradeLevel").value;
+            let tiers = document.getElementsByName("tier");
+            let subjects = document.getElementsByName("subject");
+            
+            // Validate name
+            if (name === "") {
+                document.getElementById("output7").innerHTML = "Please enter student name!";
+                return false;
+            }
+            
+            // Grade label using switch
+            let gradeLabel = "";
+            switch(grade) {
+                case "7":
+                case "8":
+                    gradeLabel = "Grade " + grade + " - Foundation Years Program";
+                    break;
+                case "9":
+                case "10":
+                    gradeLabel = "Grade " + grade + " - Advancement Years Program";
+                    break;
+                case "11":
+                case "12":
+                    gradeLabel = "Grade " + grade + " - Specialization Years Program";
+                    break;
+                default:
+                    gradeLabel = "Grade " + grade;
+            }
+            
+            // Get performance tier
+            let selectedTier = "";
+            for (let i = 0; i < tiers.length; i++) {
+                if (tiers[i].checked) {
+                    selectedTier = tiers[i].value;
+                    break;
+                }
+            }
+            if (selectedTier === "") {
+                document.getElementById("output7").innerHTML = "Please select a performance tier!";
+                return false;
+            }
+            
+            // GPA range based on tier
+            let gpaRange = "";
+            if (selectedTier === "Outstanding") {
+                gpaRange = "90-100";
+            } else if (selectedTier === "Satisfactory") {
+                gpaRange = "75-89";
+            } else {
+                gpaRange = "Below 75";
+            }
+            
+            // Collect passed subjects
+            let passedSubjects = [];
+            for (let i = 0; i < subjects.length; i++) {
+                if (subjects[i].checked) {
+                    passedSubjects.push(subjects[i].value);
+                }
+            }
+            
+            let subjectsText = passedSubjects.length > 0 ? passedSubjects.join(", ") : "None";
+            let warning = "";
+            if (passedSubjects.length < 4) {
+                warning = "<br><strong>⚠️ ACTION NEEDED: Below passing threshold.</strong>";
+            }
+            
+            document.getElementById("output7").innerHTML = 
+                "📋 REPORT CARD<br>" +
+                "Student: " + name + "<br>" +
+                "Grade Level: " + gradeLabel + "<br>" +
+                "Performance: " + selectedTier + " (" + gpaRange + " GPA range)<br>" +
+                "Passed Subjects: " + subjectsText +
+                warning;
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
